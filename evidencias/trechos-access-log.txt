@@ -1,0 +1,42 @@
+# Trechos de api-propostas-access.log (nginx, horário BRT -03:00). Kit da live "Do alerta ao GitHub" (dados fictícios).
+
+## Login e teste manual com curl (02:19 a 02:26)
+203.0.113.47 - - [23/Oct/2026:02:19:41 -0300] "POST /api/v1/auth/login HTTP/1.1" 200 1037 "-" "curl/8.5.0" rt=0.045 uct="0.000" uht="0.044" urt="0.044"
+203.0.113.47 - - [23/Oct/2026:02:20:03 -0300] "GET /api/v1/clientes/me HTTP/1.1" 200 934 "-" "curl/8.5.0" rt=0.052 uct="0.001" uht="0.051" urt="0.051"
+203.0.113.47 - - [23/Oct/2026:02:20:31 -0300] "GET /api/v1/propostas/48212 HTTP/1.1" 200 1822 "-" "curl/8.5.0" rt=0.059 uct="0.001" uht="0.058" urt="0.058"
+203.0.113.47 - - [23/Oct/2026:02:21:10 -0300] "GET /api/v1/propostas/48212 HTTP/1.1" 200 1822 "-" "curl/8.5.0" rt=0.029 uct="0.000" uht="0.028" urt="0.028"
+203.0.113.47 - - [23/Oct/2026:02:22:47 -0300] "GET /api/v1/propostas/48213 HTTP/1.1" 200 2104 "-" "curl/8.5.0" rt=0.052 uct="0.002" uht="0.051" urt="0.051"
+203.0.113.47 - - [23/Oct/2026:02:23:15 -0300] "GET /api/v1/propostas/48214 HTTP/1.1" 200 1765 "-" "curl/8.5.0" rt=0.003 uct="0.002" uht="0.002" urt="0.002"
+203.0.113.47 - - [23/Oct/2026:02:23:52 -0300] "GET /api/v1/propostas/48211 HTTP/1.1" 200 1980 "-" "curl/8.5.0" rt=0.047 uct="0.000" uht="0.046" urt="0.046"
+203.0.113.47 - - [23/Oct/2026:02:26:58 -0300] "GET /api/v1/propostas/48215 HTTP/1.1" 200 2311 "-" "curl/8.5.0" rt=0.003 uct="0.000" uht="0.002" urt="0.002"
+
+## Início da enumeração automatizada com python-requests (02:27)
+203.0.113.47 - - [23/Oct/2026:02:27:06 -0300] "GET /api/v1/propostas/48213 HTTP/1.1" 200 2559 "-" "python-requests/2.32.3" rt=0.015 uct="0.001" uht="0.014" urt="0.014"
+203.0.113.47 - - [23/Oct/2026:02:27:06 -0300] "GET /api/v1/propostas/48217 HTTP/1.1" 200 2151 "-" "python-requests/2.32.3" rt=0.173 uct="0.002" uht="0.172" urt="0.172"
+203.0.113.47 - - [23/Oct/2026:02:27:06 -0300] "GET /api/v1/propostas/48216 HTTP/1.1" 200 2565 "-" "python-requests/2.32.3" rt=0.173 uct="0.002" uht="0.172" urt="0.172"
+203.0.113.47 - - [23/Oct/2026:02:27:06 -0300] "GET /api/v1/propostas/48220 HTTP/1.1" 200 1419 "-" "python-requests/2.32.3" rt=0.120 uct="0.001" uht="0.119" urt="0.119"
+203.0.113.47 - - [23/Oct/2026:02:27:06 -0300] "GET /api/v1/propostas/48221 HTTP/1.1" 200 1580 "-" "python-requests/2.32.3" rt=0.129 uct="0.002" uht="0.128" urt="0.128"
+203.0.113.47 - - [23/Oct/2026:02:27:06 -0300] "GET /api/v1/propostas/48214 HTTP/1.1" 200 2273 "-" "python-requests/2.32.3" rt=0.171 uct="0.001" uht="0.170" urt="0.170"
+
+## Fim da onda 1: ids acima da maior proposta existente devolvem 404 (02:50)
+203.0.113.47 - - [23/Oct/2026:02:50:44 -0300] "GET /api/v1/propostas/98202 HTTP/1.1" 404 112 "-" "python-requests/2.32.3" rt=0.185 uct="0.001" uht="0.184" urt="0.184"
+203.0.113.47 - - [23/Oct/2026:02:50:44 -0300] "GET /api/v1/propostas/98205 HTTP/1.1" 404 112 "-" "python-requests/2.32.3" rt=0.100 uct="0.000" uht="0.099" urt="0.099"
+203.0.113.47 - - [23/Oct/2026:02:50:44 -0300] "GET /api/v1/propostas/98212 HTTP/1.1" 404 112 "-" "python-requests/2.32.3" rt=0.255 uct="0.001" uht="0.254" urt="0.254"
+
+## Início da onda 2, em ordem decrescente (02:52)
+203.0.113.47 - - [23/Oct/2026:02:52:20 -0300] "GET /api/v1/propostas/48211 HTTP/1.1" 200 2121 "-" "python-requests/2.32.3" rt=0.071 uct="0.001" uht="0.070" urt="0.070"
+203.0.113.47 - - [23/Oct/2026:02:52:20 -0300] "GET /api/v1/propostas/48207 HTTP/1.1" 200 2301 "-" "python-requests/2.32.3" rt=0.120 uct="0.001" uht="0.119" urt="0.119"
+203.0.113.47 - - [23/Oct/2026:02:52:20 -0300] "GET /api/v1/propostas/48201 HTTP/1.1" 200 1397 "-" "python-requests/2.32.3" rt=0.084 uct="0.001" uht="0.083" urt="0.083"
+203.0.113.47 - - [23/Oct/2026:02:52:20 -0300] "GET /api/v1/propostas/48197 HTTP/1.1" 200 2556 "-" "python-requests/2.32.3" rt=0.155 uct="0.000" uht="0.154" urt="0.154"
+
+## Sessão revogada: as respostas passam de 200 para 401 (03:08:41)
+203.0.113.47 - - [23/Oct/2026:03:08:41 -0300] "GET /api/v1/propostas/13354 HTTP/1.1" 200 2340 "-" "python-requests/2.32.3" rt=0.067 uct="0.001" uht="0.066" urt="0.066"
+203.0.113.47 - - [23/Oct/2026:03:08:41 -0300] "GET /api/v1/propostas/13353 HTTP/1.1" 200 1817 "-" "python-requests/2.32.3" rt=0.141 uct="0.000" uht="0.140" urt="0.140"
+203.0.113.47 - - [23/Oct/2026:03:08:41 -0300] "GET /api/v1/propostas/13352 HTTP/1.1" 401 98 "-" "python-requests/2.32.3" rt=0.003 uct="0.000" uht="0.002" urt="0.002"
+203.0.113.47 - - [23/Oct/2026:03:08:41 -0300] "GET /api/v1/propostas/13350 HTTP/1.1" 401 98 "-" "python-requests/2.32.3" rt=0.005 uct="0.000" uht="0.004" urt="0.004"
+203.0.113.47 - - [23/Oct/2026:03:08:41 -0300] "GET /api/v1/propostas/13348 HTTP/1.1" 401 98 "-" "python-requests/2.32.3" rt=0.006 uct="0.001" uht="0.005" urt="0.005"
+
+## Última requisição do script e tentativas de novo login com a conta bloqueada (03:11 a 03:14)
+203.0.113.47 - - [23/Oct/2026:03:11:02 -0300] "GET /api/v1/propostas/8302 HTTP/1.1" 401 98 "-" "python-requests/2.32.3" rt=0.003 uct="0.001" uht="0.002" urt="0.002"
+203.0.113.47 - - [23/Oct/2026:03:13:40 -0300] "POST /api/v1/auth/login HTTP/1.1" 403 121 "-" "curl/8.5.0" rt=0.060 uct="0.000" uht="0.059" urt="0.059"
+203.0.113.47 - - [23/Oct/2026:03:14:05 -0300] "POST /api/v1/auth/login HTTP/1.1" 403 121 "-" "curl/8.5.0" rt=0.092 uct="0.001" uht="0.091" urt="0.091"
